@@ -2,16 +2,14 @@ package solver
 
 import "push-swap/internal/stack"
 
-// step mémorise comment un état a été atteint : depuis quel état, et par
-// quelle instruction.
+// step retient d'où vient un état et avec quelle instruction.
 type step struct {
 	from string
 	op   stack.Op
 }
 
-// solveOptimal fait un parcours en largeur (BFS) de tous les états possibles.
-// Les états sont visités par nombre d'instructions croissant : le premier état
-// trié rencontré donne donc une solution de longueur minimale.
+// solveOptimal teste tous les états possibles avec un BFS.
+// Le premier état trié trouvé est forcément le plus court.
 func solveOptimal(start *stack.Stacks) []stack.Op {
 	startKey := key(start)
 	visited := map[string]step{startKey: {}}
@@ -35,10 +33,10 @@ func solveOptimal(start *stack.Stacks) []stack.Op {
 			}
 		}
 	}
-	return nil // impossible : toute pile peut être triée
+	return nil
 }
 
-// key encode les deux piles dans une chaîne, utilisable comme clé de map.
+// key transforme les deux piles en string pour servir de clé dans la map.
 func key(s *stack.Stacks) string {
 	const separator = 0xFF
 	k := make([]byte, 0, len(s.A)+len(s.B)+1)
@@ -52,8 +50,7 @@ func key(s *stack.Stacks) string {
 	return string(k)
 }
 
-// path remonte de l'état final à l'état initial, puis remet les instructions
-// dans le bon ordre.
+// path remonte du dernier état au premier puis inverse la liste.
 func path(visited map[string]step, start, end string) []stack.Op {
 	var ops []stack.Op
 	for k := end; k != start; k = visited[k].from {

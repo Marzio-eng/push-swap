@@ -15,8 +15,7 @@ func main() {
 	os.Exit(run(os.Args[1:], os.Stdout, os.Stderr))
 }
 
-// run contient toute la logique du programme et renvoie son code de sortie.
-// Les sorties sont des paramètres pour pouvoir tester le programme.
+// run est séparée de main pour pouvoir être testée.
 func run(args []string, stdout, stderr io.Writer) int {
 	values, err := parser.Integers(args)
 	if err != nil {

@@ -1,5 +1,4 @@
-// Package stack implémente les piles a et b ainsi que les 11 instructions
-// du langage push-swap.
+// Package stack contient les piles a et b et les 11 instructions.
 package stack
 
 import "sort"
@@ -53,8 +52,7 @@ func (s *Stacks) Clone() *Stacks {
 	}
 }
 
-// Exec exécute une instruction. Une instruction impossible (par exemple pa
-// quand b est vide) ne fait rien.
+// Exec exécute une instruction. Si elle est impossible, rien ne se passe.
 func (s *Stacks) Exec(op Op) {
 	switch op {
 	case PA:

@@ -1,5 +1,4 @@
-// Package parser lit et valide les entrées des deux programmes : la liste
-// d'entiers et la liste d'instructions.
+// Package parser lit et vérifie les entiers et les instructions.
 package parser
 
 import (
@@ -12,9 +11,8 @@ import (
 	"push-swap/internal/stack"
 )
 
-// Integers convertit les arguments en entiers. Les nombres peuvent être dans un
-// seul argument ("2 1 3") ou dans plusieurs (2 1 3). Une erreur est renvoyée si
-// une valeur n'est pas un entier ou si elle apparaît deux fois.
+// Integers convertit les arguments en entiers.
+// Renvoie une erreur si ce n'est pas un entier ou s'il y a un doublon.
 func Integers(args []string) ([]int, error) {
 	fields := strings.Fields(strings.Join(args, " "))
 	values := make([]int, 0, len(fields))
@@ -34,11 +32,8 @@ func Integers(args []string) ([]int, error) {
 	return values, nil
 }
 
-// Instructions lit une instruction par ligne jusqu'à la fin de r.
-//
-// Les lignes vides sont tolérées uniquement à la fin de l'entrée, car
-// `echo -e "sa\npb\n"` (utilisé dans le sujet) en produit une. Toute autre
-// ligne qui n'est pas exactement une instruction est une erreur.
+// Instructions lit une instruction par ligne.
+// Les lignes vides sont acceptées seulement à la fin (echo -e en ajoute une).
 func Instructions(r io.Reader) ([]stack.Op, error) {
 	var ops []stack.Op
 	blank := false
